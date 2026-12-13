@@ -1,0 +1,28 @@
+# Build & IDE artifacts
+.pio/
+tools/
+mobile/www/
+mobile/android/app/build/
+mobile/android/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/App/Pods/
+mobile/ios/App/App/public/
+mobile/ios/App/build/
+app/data/webview_profile/
+app/data/ui_debug.log
+*.apk
+*.ipa
+.vscode/
+.vs/
+bin/
+obj/
+target/
+dist/
+node_modules/
+
+# OS & temporary files
+Thumbs.db
+desktop.ini
+*.log
+*.tmp

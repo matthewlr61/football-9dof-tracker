@@ -1,0 +1,27 @@
+{
+  "gyro_bias_dps": [
+    0.2753,
+    -0.371,
+    -0.1493
+  ],
+  "mag_offset_G": [
+    0.08544,
+    0.04795,
+    -0.11498
+  ],
+  "mag_scale": [
+    1.4,
+    1.00234,
+    0.7
+  ],
+  "earth_field_G": 0.4663,
+  "gyro_calibrated": true,
+  "mag_calibrated": true,
+  "gyro_rms_dps": 0.1392,
+  "mag_fit_rms_G": 0.0852,
+  "axis_signs": [
+    1,
+    1,
+    1
+  ]
+}

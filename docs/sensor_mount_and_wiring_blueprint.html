@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9-DOF Football Sensor — Photo-Accurate Wiring Schematic &amp; Mount Blueprint</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    html, body { height: 100%; overflow-y: auto !important; -webkit-overflow-scrolling: touch; }
+    svg text { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    svg .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto p-3 sm:p-5 space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-base font-semibold tracking-tight m-0">9-DOF Football Sensor — Photo-Accurate Wiring &amp; Mount Blueprint</h1>
+        <p class="text-xs text-[var(--muted-foreground)] m-0 mt-0.5">
+          Exact silkscreen layout from your boards: Adafruit Feather nRF52840 Express &bull; SparkFun 9DoF SEN-19895 v10
+        </p>
+      </div>
+      <div class="flex items-center gap-1.5" id="tabBar">
+        <button data-tab="wiring" class="tab-btn text-xs font-medium px-3 py-1.5 rounded-lg border">1. Wiring &amp; Back Jumpers</button>
+        <button data-tab="mount" class="tab-btn text-xs font-medium px-3 py-1.5 rounded-lg border">2. Mechanical Mount Sketch</button>
+      </div>
+    </header>
+
+    <!-- ================================================================== -->
+    <!-- TAB 1: PHOTO-ACCURATE WIRING SCHEMATIC + BACK JUMPER MAP           -->
+    <!-- ================================================================== -->
+    <div id="panel-wiring" class="space-y-4">
+
+      <!-- Mode Controls -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold">Bus Mode:</span>
+          <button data-bus="spi" class="bus-btn text-xs px-2.5 py-1 rounded-md border">4-Wire SPI (Recommended — Fast FIFO)</button>
+          <button data-bus="i2c" class="bus-btn text-xs px-2.5 py-1 rounded-md border">I&sup2;C (5 Wires — Zero Jumper Cuts)</button>
+        </div>
+        <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Boards shown FRONT-SIDE UP (matches your photos)</span>
+      </section>
+
+      <!-- Main Physical Wiring Diagram -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <span id="schemTitle" class="text-xs font-semibold">Physical Pin-to-Pin Wiring — 4-Wire SPI Mode</span>
+          <span class="text-xs font-mono text-[var(--muted-foreground)]">Exact Feather &amp; SEN-19895 hole order (top = antenna / top Qwiic)</span>
+        </div>
+
+        <div class="p-3 overflow-x-auto">
+          <svg id="schemSvg" viewBox="0 0 960 560" class="w-full min-w-[760px] h-auto" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </section>
+
+      <!-- Back-Side Jumper Map (Exact Match to Back Photo of Red Board) + Explanation -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <section class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold">SEN-19895 v10 BACK-SIDE Jumper Map</span>
+            <span id="jumperModeBadge" class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--secondary)]">SPI Mode</span>
+          </div>
+          <div class="p-3">
+            <svg id="jumperSvg" viewBox="0 0 380 340" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </section>
+
+        <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <h2 class="text-xs font-semibold m-0">All 5 Back-Side Solder Jumpers Explained (What to Cut vs. Keep)</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Use sharp X-Acto knife</span>
+          </div>
+          <div id="jumperDetails" class="space-y-2 text-xs"></div>
+
+          <!-- Crucial Axis Note from Back Silkscreen -->
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">Critical Axis Note Printed on Your Red Board Back:</div>
+            <p class="m-0 text-[var(--muted-foreground)]">
+              <strong class="text-[var(--foreground)]">+X</strong> points straight toward the <strong class="text-[var(--foreground)]">top Qwiic connector (`sparkfun` text)</strong> — mount that edge pointing toward the nose of the football. Notice <strong class="text-[var(--foreground)]">`ACC-Z` (&otimes;)</strong> and <strong class="text-[var(--foreground)]">`MAG-Z` (&odot;)</strong> point in <strong class="text-[var(--foreground)]">opposite directions</strong> (accel/gyro +Z points out of the front chip side; mag +Z points out of the back). We will negate <code class="mono text-[var(--foreground)]">mag.z</code> in firmware so all 9 axes share one right-handed frame.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Pin Mapping Table & Smoke Check -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-[var(--border)]">
+            <span class="text-xs font-semibold">Exact Silkscreen Pin-to-Pin Soldering Table</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
+                  <th class="py-2 px-3 font-medium">Feather Pad (Side)</th>
+                  <th class="py-2 px-3 font-medium">SEN-19895 Pad (Front / Back)</th>
+                  <th class="py-2 px-3 font-medium">Wire</th>
+                  <th class="py-2 px-3 font-medium">Signal</th>
+                </tr>
+              </thead>
+              <tbody id="pinTableBody" class="divide-y divide-[var(--border)] font-mono"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-xs font-semibold m-0">Pre-Power Bench Verification</h2>
+          <ul class="m-0 pl-4 space-y-1.5 text-xs text-[var(--muted-foreground)]">
+            <li><strong class="text-[var(--foreground)]">How to cut a jumper cleanly:</strong> Score gently 3–4 times across the tiny copper hairline between the pads with a fresh hobby blade, then confirm <strong class="text-[var(--foreground)]">open circuit (OL / &infin; &Omega;)</strong> with a multimeter!</li>
+            <li><strong class="text-[var(--foreground)]">Check power rails:</strong> Measure <code class="mono text-[var(--foreground)]">3V</code> to <code class="mono text-[var(--foreground)]">Gnd</code> before plugging USB/LiPo (must not be shorted).</li>
+            <li><strong class="text-[var(--foreground)]">JST-PH battery polarity:</strong> On your Feather photo, the white JST-PH connector clearly shows <strong class="text-[var(--foreground)]">`+` on the top pin</strong> and <strong class="text-[var(--foreground)]">`-` on the bottom pin</strong> (near USB). Verify red wire aligns with `+` before clicking it in.</li>
+            <li><strong class="text-[var(--foreground)]">Keep `LED` intact while bench-testing</strong> so you can see power; cut the `LED` jumper right before sealing inside the ball to save ~2 mA.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- TAB 2: MECHANICAL MOUNT & CUTAWAY SKETCHES                         -->
+    <!-- ================================================================== -->
+    <div id="panel-mount" class="space-y-4 hidden">
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold">Side Cutaway — Center-of-Mass Coaxial Mount &amp; Rae (2003) Axes</span>
+            <span class="text-xs text-[var(--muted-foreground)] ml-2">(NFL ball: 282 mm &times; 172.5 mm, 411 g)</span>
+          </div>
+          <span class="text-xs font-mono text-[var(--muted-foreground)]">Orient SEN-19895 top Qwiic (+X) toward nose</span>
+        </div>
+
+        <div class="p-3 overflow-x-auto">
+          <svg viewBox="0 0 920 410" class="w-full min-w-[680px] h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-1)"/>
+              </marker>
+              <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-2)"/>
+              </marker>
+              <pattern id="foamHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="var(--muted-foreground)" stroke-opacity="0.22" stroke-width="1.5"/>
+              </pattern>
+            </defs>
+
+            <!-- Outer Football Shell -->
+            <path d="M 110 210 Q 250 48, 430 48 Q 610 48, 750 210 Q 610 372, 430 372 Q 250 372, 110 210 Z"
+                  fill="rgba(154,78,38,0.12)" stroke="#9a4e26" stroke-width="4"/>
+            <path d="M 124 210 Q 256 60, 430 60 Q 604 60, 736 210 Q 604 360, 430 360 Q 256 360, 124 210 Z"
+                  fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6"/>
+
+            <!-- Laces -->
+            <g stroke="var(--foreground)" stroke-width="2.5" opacity="0.85">
+              <line x1="355" y1="51" x2="505" y2="51"/>
+              <line x1="370" y1="43" x2="370" y2="59"/><line x1="390" y1="42" x2="390" y2="58"/>
+              <line x1="410" y1="41" x2="410" y2="57"/><line x1="430" y1="41" x2="430" y2="57"/>
+              <line x1="450" y1="41" x2="450" y2="57"/><line x1="470" y1="42" x2="470" y2="58"/>
+              <line x1="490" y1="43" x2="490" y2="59"/>
+            </g>
+            <text x="430" y="30" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Laces &amp; Service Slit (USB Charge + En Slide Switch Access)</text>
+
+            <!-- Longitudinal +xB axis -->
+            <line x1="60" y1="210" x2="845" y2="210" stroke="var(--chart-1)" stroke-width="1.5" stroke-dasharray="8 4" marker-end="url(#arrBlue)"/>
+            <text x="854" y="214" fill="var(--chart-1)" font-size="13" font-weight="700">+xB (Nose)</text>
+            <text x="64" y="200" fill="var(--muted-foreground)" font-size="12">Tail</text>
+
+            <!-- Vertical +zB axis down -->
+            <line x1="430" y1="210" x2="430" y2="338" stroke="var(--chart-2)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrGreen)"/>
+            <text x="438" y="346" fill="var(--chart-2)" font-size="12" font-weight="700">+zB (Down, opp. laces)</text>
+
+            <!-- Suspension -->
+            <path d="M 320 148 L 355 62 M 540 148 L 505 62 M 320 272 L 355 358 M 540 272 L 505 358"
+                  stroke="var(--muted-foreground)" stroke-width="2" stroke-dasharray="4 3" opacity="0.7"/>
+            <text x="205" y="108" fill="var(--muted-foreground)" font-size="12">EVA Foam Spokes /</text>
+            <text x="205" y="123" fill="var(--muted-foreground)" font-size="12">Silicone Suspension</text>
+
+            <!-- Central Foam Capsule -->
+            <rect x="305" y="146" width="250" height="128" rx="18" fill="url(#foamHatch)" stroke="var(--border)" stroke-width="2"/>
+            <rect x="305" y="146" width="250" height="128" rx="18" fill="var(--card)" fill-opacity="0.35" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+
+            <!-- 1. SparkFun 9DoF IMU DEAD CENTER ON xB -->
+            <rect x="400" y="196" width="60" height="28" rx="4" fill="var(--chart-5)" fill-opacity="0.22" stroke="var(--chart-5)" stroke-width="2"/>
+            <circle cx="430" cy="210" r="3.5" fill="var(--chart-5)"/>
+            <text x="430" y="214" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">9DoF IMU</text>
+            <text x="466" y="214" fill="var(--chart-5)" font-size="11.5" font-weight="700">&rarr; +X (top Qwiic)</text>
+
+            <!-- 2. Feather nRF52840 Express ABOVE IMU -->
+            <rect x="342" y="159" width="176" height="22" rx="3" fill="var(--chart-1)" fill-opacity="0.22" stroke="var(--chart-1)" stroke-width="2"/>
+            <text x="422" y="174" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Feather nRF52840 (51mm)</text>
+            <rect x="492" y="161" width="24" height="18" rx="2" fill="var(--chart-2)" fill-opacity="0.35" stroke="var(--chart-2)" stroke-width="1.2"/>
+            <text x="504" y="154" text-anchor="middle" fill="var(--chart-2)" font-size="12" font-weight="600">BLE Ant</text>
+            <rect x="334" y="164" width="9" height="12" rx="1" fill="var(--chart-3)"/>
+            <text x="326" y="156" text-anchor="end" fill="var(--chart-3)" font-size="12" font-weight="600">USB</text>
+
+            <!-- 3. 350 mAh LiPo Battery BELOW IMU -->
+            <rect x="372" y="239" width="116" height="22" rx="4" fill="var(--chart-3)" fill-opacity="0.24" stroke="var(--chart-3)" stroke-width="2"/>
+            <text x="430" y="254" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">350 mAh LiPo (Counterweight)</text>
+            <line x1="504" y1="224" x2="504" y2="239" stroke="var(--chart-3)" stroke-width="1.5"/>
+            <text x="512" y="236" fill="var(--chart-3)" font-size="12" font-weight="600">12-18 mm foam</text>
+
+            <!-- En Slide Switch -->
+            <rect x="378" y="65" width="32" height="13" rx="3" fill="var(--chart-4)" fill-opacity="0.3" stroke="var(--chart-4)" stroke-width="1.5"/>
+            <path d="M 394 78 L 394 159" stroke="var(--chart-4)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="416" y="76" fill="var(--chart-4)" font-size="12" font-weight="600">En Slide Switch (under laces)</text>
+
+            <g transform="translate(590, 255)">
+              <rect x="0" y="0" width="310" height="122" rx="8" fill="var(--background)" stroke="var(--border)" stroke-width="1.2"/>
+              <text x="12" y="20" fill="var(--foreground)" font-size="12" font-weight="700">Key Mechanical Rules</text>
+              <text x="12" y="39" fill="var(--muted-foreground)" font-size="12">1. Center IMU on xB: 1 cm off-axis = 4g fake accel</text>
+              <text x="12" y="56" fill="var(--muted-foreground)" font-size="12">2. Face SEN-19895 chips DOWN (+ACC-Z = +zB)</text>
+              <text x="12" y="73" fill="var(--muted-foreground)" font-size="12">3. Keep BLE ceramic ant away from LiPo foil</text>
+              <text x="12" y="90" fill="var(--muted-foreground)" font-size="12">4. Pad LiPo in EVA foam; zero exposed pin tips</text>
+              <text x="12" y="107" fill="var(--muted-foreground)" font-size="12">5. Total pod mass ~20 g (&lt;5% of 411 g ball)</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+<script>
+let activeTab = 'wiring';
+let busMode = 'spi';
+
+// EXACT physical pins of Adafruit Feather nRF52840 Express (Front view: BLE antenna TOP, Micro-USB BOTTOM)
+const FEATHER_LEFT  = ['SDA', 'SCL', '5', '6', '9', '10', '11', '12', '13', 'USB', 'En', 'Bat'];
+const FEATHER_RIGHT = ['D2', 'TX', 'RX', 'MI', 'MO', 'SCK', 'A5', 'A4', 'A3', 'A2', 'A1', 'A0', 'Gnd', 'AREF', '3V', 'Rst'];
+
+// EXACT physical pins of SparkFun 9DoF SEN-19895 v10 (Front view: top Qwiic = +X)
+const IMU_LEFT  = ['GND', '3V3', 'SDA', 'SCL', 'ACS', 'POCI'];
+const IMU_RIGHT = ['INT1', 'INT2', 'MINT', 'MCS', 'SDX', 'SCX'];
+
+function setTab(tab) {
+  activeTab = tab;
+  document.getElementById('panel-mount').classList.toggle('hidden', tab !== 'mount');
+  document.getElementById('panel-wiring').classList.toggle('hidden', tab !== 'wiring');
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    const on = btn.dataset.tab === tab;
+    btn.className = `tab-btn text-xs font-medium px-3 py-1.5 rounded-lg border ${on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'}`;
+  });
+  if (tab === 'wiring') { renderSchematic(); renderJumperMap(); }
+}
+
+function setBus(mode) {
+  busMode = mode;
+  document.querySelectorAll('.bus-btn').forEach(btn => {
+    const on = btn.dataset.bus === mode;
+    btn.className = `bus-btn text-xs px-2.5 py-1 rounded-md border ${on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-medium' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'}`;
+  });
+  renderSchematic();
+  renderJumperMap();
+}
+
+function renderSchematic() {
+  const isSpi = busMode === 'spi';
+  document.getElementById('schemTitle').textContent = isSpi
+    ? 'Physical Pin-to-Pin Wiring — 4-Wire SPI Mode (Exact Pin Positions from Your Photos)'
+    : 'Physical Pin-to-Pin Wiring — 400 kHz I2C Mode (5 Wires, Zero Jumper Cuts)';
+
+  // Feather geometry
+  const fX = 195, fY = 48, fW = 160, fH = 452;
+  const fLeftX = fX + 12, fRightX = fX + fW - 12;
+  const fLeftY = i => fY + 70 + i * 24;   // 12 pins: y = 118 .. 382
+  const fRightY = i => fY + 70 + i * 24;  // 16 pins: y = 118 .. 478
+
+  // IMU geometry (Front view: left rail GND..POCI, right rail INT1..SCX)
+  const iX = 635, iY = 128, iW = 195, iH = 264;
+  const iLeftX = iX + 12, iRightX = iX + iW - 12;
+  const iPinY = i => iY + 64 + i * 32;    // 6 pins: y = 192 .. 352
+
+  const getF = (name) => {
+    const li = FEATHER_LEFT.indexOf(name);
+    if (li >= 0) return { x: fLeftX, y: fLeftY(li), side: 'L' };
+    const ri = FEATHER_RIGHT.indexOf(name);
+    return { x: fRightX, y: fRightY(ri), side: 'R' };
+  };
+  const getI = (name) => {
+    const li = IMU_LEFT.indexOf(name);
+    if (li >= 0) return { x: iLeftX, y: iPinY(li), side: 'L' };
+    const ri = IMU_RIGHT.indexOf(name);
+    return { x: iRightX, y: iPinY(ri), side: 'R' };
+  };
+
+  // Connections
+  const conns = isSpi ? [
+    { f: '3V',  fSide: 'Right', i: '3V3',  iBack: '3V3',  c: '#ef4444', cName: 'Red',    fn: '3.3V power (never 5V!)', lane: 412 },
+    { f: 'Gnd', fSide: 'Right', i: 'GND',  iBack: 'GND',  c: '#71717a', cName: 'Black',  fn: 'Common ground',          lane: 430 },
+    { f: 'SCK', fSide: 'Right', i: 'SCL',  iBack: 'SCL',  c: '#f59e0b', cName: 'Yellow', fn: 'SPI Clock (SCLK)',       lane: 452 },
+    { f: 'MO',  fSide: 'Right', i: 'SDA',  iBack: 'PICO', c: '#3b82f6', cName: 'Blue',   fn: 'SPI MOSI -> PICO/SDI',   lane: 470 },
+    { f: 'MI',  fSide: 'Right', i: 'POCI', iBack: 'POCI', c: '#10b981', cName: 'Green',  fn: 'SPI MISO <- POCI/SDO',   lane: 488 },
+    { f: '5',   fSide: 'Left',  i: 'ACS',  iBack: 'ACS',  c: '#8b5cf6', cName: 'Purple', fn: 'ISM330DHCX Chip Select', lane: 512, topRoute: 24 },
+    { f: '6',   fSide: 'Left',  i: 'MCS',  iBack: 'MCS',  c: '#ec4899', cName: 'Pink',   fn: 'MMC5983MA Chip Select',  lane: 882, topRoute: 36, rightSide: true },
+    { f: '9',   fSide: 'Left',  i: 'INT1', iBack: 'INT1', c: '#06b6d4', cName: 'Cyan',   fn: 'Wake-on-Motion / FIFO',  lane: 902, topRoute: 14, rightSide: true },
+    { f: '10',  fSide: 'Left',  i: 'MINT', iBack: 'MINT', c: '#84cc16', cName: 'Lime',   fn: 'Mag DRDY (optional)',    lane: 922, botRoute: 534, rightSide: true }
+  ] : [
+    { f: '3V',  fSide: 'Right', i: '3V3',  iBack: '3V3',  c: '#ef4444', cName: 'Red',    fn: '3.3V power (never 5V!)', lane: 430 },
+    { f: 'Gnd', fSide: 'Right', i: 'GND',  iBack: 'GND',  c: '#71717a', cName: 'Black',  fn: 'Common ground',          lane: 454 },
+    { f: 'SDA', fSide: 'Left',  i: 'SDA',  iBack: 'PICO', c: '#3b82f6', cName: 'Blue',   fn: 'I2C Data (0x6B & 0x30)', lane: 488, topRoute: 24 },
+    { f: 'SCL', fSide: 'Left',  i: 'SCL',  iBack: 'SCL',  c: '#f59e0b', cName: 'Yellow', fn: 'I2C Clock (400 kHz)',    lane: 512, topRoute: 36 },
+    { f: '9',   fSide: 'Left',  i: 'INT1', iBack: 'INT1', c: '#06b6d4', cName: 'Cyan',   fn: 'Wake-on-Motion / FIFO',  lane: 892, topRoute: 12, rightSide: true }
+  ];
+
+  const activeF = new Set(conns.map(c => c.f));
+  const activeI = new Set(conns.map(c => c.i));
+
+  // Build wire SVG paths
+  let wiresSvg = '';
+  for (const w of conns) {
+    const p1 = getF(w.f);
+    const p2 = getI(w.i);
+    let d = '';
+    if (p1.side === 'R' && p2.side === 'L') {
+      d = `M ${p1.x} ${p1.y} L ${w.lane} ${p1.y} L ${w.lane} ${p2.y} L ${p2.x} ${p2.y}`;
+    } else if (p1.side === 'L' && p2.side === 'L') {
+      const exitX = fX - 24 - (w.topRoute * 0.5);
+      d = `M ${p1.x} ${p1.y} L ${exitX} ${p1.y} L ${exitX} ${w.topRoute} L ${w.lane} ${w.topRoute} L ${w.lane} ${p2.y} L ${p2.x} ${p2.y}`;
+    } else if (p1.side === 'L' && p2.side === 'R' && w.topRoute) {
+      const exitX = fX - 18 - (w.topRoute * 0.7);
+      d = `M ${p1.x} ${p1.y} L ${exitX} ${p1.y} L ${exitX} ${w.topRoute} L ${w.lane} ${w.topRoute} L ${w.lane} ${p2.y} L ${p2.x} ${p2.y}`;
+    } else if (p1.side === 'L' && p2.side === 'R' && w.botRoute) {
+      const exitX = fX - 42;
+      d = `M ${p1.x} ${p1.y} L ${exitX} ${p1.y} L ${exitX} ${w.botRoute} L ${w.lane} ${w.botRoute} L ${w.lane} ${p2.y} L ${p2.x} ${p2.y}`;
+    }
+    wiresSvg += `<path d="${d}" fill="none" stroke="${w.c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+
+  // Draw Feather pins
+  let fPinsSvg = '';
+  FEATHER_LEFT.forEach((pin, idx) => {
+    const y = fLeftY(idx);
+    const hi = activeF.has(pin) || pin === 'En' || pin === 'USB';
+    const col = pin === 'En' ? 'var(--chart-4)' : pin === 'USB' ? 'var(--chart-3)' : hi ? 'var(--foreground)' : 'var(--muted-foreground)';
+    fPinsSvg += `
+      <circle cx="${fLeftX}" cy="${y}" r="5.2" fill="${hi ? 'var(--background)' : 'none'}" stroke="${hi ? '#d4a13e' : 'var(--muted-foreground)'}" stroke-width="1.8" opacity="${hi ? 1 : 0.45}"/>
+      <text x="${fLeftX + 10}" y="${y + 4}" class="mono" fill="${col}" font-size="11.5" font-weight="${hi ? 700 : 400}">${pin}</text>
+    `;
+  });
+  FEATHER_RIGHT.forEach((pin, idx) => {
+    const y = fRightY(idx);
+    const hi = activeF.has(pin);
+    fPinsSvg += `
+      <circle cx="${fRightX}" cy="${y}" r="5.2" fill="${hi ? 'var(--background)' : 'none'}" stroke="${hi ? '#d4a13e' : 'var(--muted-foreground)'}" stroke-width="1.8" opacity="${hi ? 1 : 0.45}"/>
+      <text x="${fRightX - 10}" y="${y + 4}" text-anchor="end" class="mono" fill="${hi ? 'var(--foreground)' : 'var(--muted-foreground)'}" font-size="11.5" font-weight="${hi ? 700 : 400}">${pin}</text>
+    `;
+  });
+
+  // Draw IMU pins
+  let iPinsSvg = '';
+  IMU_LEFT.forEach((pin, idx) => {
+    const y = iPinY(idx);
+    const hi = activeI.has(pin);
+    const lbl = pin === 'SDA' ? 'SDA (PICO)' : pin === 'SCL' ? 'SCL (SCK)' : pin;
+    iPinsSvg += `
+      <circle cx="${iLeftX}" cy="${y}" r="5.5" fill="${hi ? 'var(--background)' : 'none'}" stroke="${hi ? '#e5e7eb' : 'var(--muted-foreground)'}" stroke-width="2" opacity="${hi ? 1 : 0.45}"/>
+      <text x="${iLeftX + 11}" y="${y + 4}" class="mono" fill="${hi ? 'var(--foreground)' : 'var(--muted-foreground)'}" font-size="11.5" font-weight="${hi ? 700 : 400}">${lbl}</text>
+    `;
+  });
+  IMU_RIGHT.forEach((pin, idx) => {
+    const y = iPinY(idx);
+    const hi = activeI.has(pin);
+    iPinsSvg += `
+      <circle cx="${iRightX}" cy="${y}" r="5.5" fill="${hi ? 'var(--background)' : 'none'}" stroke="${hi ? '#e5e7eb' : 'var(--muted-foreground)'}" stroke-width="2" opacity="${hi ? 1 : 0.45}"/>
+      <text x="${iRightX - 11}" y="${y + 4}" text-anchor="end" class="mono" fill="${hi ? 'var(--foreground)' : 'var(--muted-foreground)'}" font-size="11.5" font-weight="${hi ? 700 : 400}">${pin}</text>
+    `;
+  });
+
+  // Active pin dots on top of wires
+  let dotsSvg = '';
+  for (const w of conns) {
+    const p1 = getF(w.f), p2 = getI(w.i);
+    dotsSvg += `<circle cx="${p1.x}" cy="${p1.y}" r="4" fill="${w.c}"/><circle cx="${p2.x}" cy="${p2.y}" r="4" fill="${w.c}"/>`;
+  }
+
+  const enY = fLeftY(FEATHER_LEFT.indexOf('En'));
+  const gndY = fRightY(FEATHER_RIGHT.indexOf('Gnd'));
+  const usbY = fLeftY(FEATHER_LEFT.indexOf('USB'));
+
+  document.getElementById('schemSvg').innerHTML = `
+    <!-- 1. Feather nRF52840 Express (Blue PCB, Front-Side Up, Exact Photo Layout) -->
+    <g>
+      <rect x="${fX}" y="${fY}" width="${fW}" height="${fH}" rx="12" fill="rgba(37, 99, 235, 0.10)" stroke="var(--chart-1)" stroke-width="2.2"/>
+      <!-- Ceramic BLE Antenna at TOP -->
+      <rect x="${fX + 52}" y="${fY + 6}" width="56" height="12" rx="2" fill="var(--chart-2)" fill-opacity="0.35" stroke="var(--chart-2)" stroke-width="1.3"/>
+      <text x="${fX + fW/2}" y="${fY + 15}" text-anchor="middle" fill="var(--foreground)" font-size="10.5" font-weight="700">BLE ANT</text>
+      <!-- MDBT50Q Metal Shield -->
+      <rect x="${fX + 46}" y="${fY + 24}" width="68" height="58" rx="4" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1.4"/>
+      <text x="${fX + fW/2}" y="${fY + 49}" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">nRF52840</text>
+      <text x="${fX + fW/2}" y="${fY + 64}" text-anchor="middle" class="mono" fill="var(--muted-foreground)" font-size="10">MDBT50Q</text>
+
+      <!-- 2MB QSPI Flash + NeoPixel + Charger badges -->
+      <rect x="${fX + 48}" y="${fY + 212}" width="64" height="32" rx="4" fill="var(--background)" stroke="var(--border)"/>
+      <text x="${fX + fW/2}" y="${fY + 226}" text-anchor="middle" fill="var(--foreground)" font-size="10.5" font-weight="600">2MB QSPI</text>
+      <text x="${fX + fW/2}" y="${fY + 239}" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">Flash</text>
+
+      <!-- White JST-PH Battery Jack on Bottom-Left (Exact Photo Position!) -->
+      <rect x="${fX - 4}" y="${fY + 365}" width="44" height="44" rx="4" fill="var(--card)" stroke="var(--chart-3)" stroke-width="2"/>
+      <text x="${fX + 18}" y="${fY + 382}" text-anchor="middle" fill="#ef4444" font-size="12" font-weight="700">+</text>
+      <text x="${fX + 18}" y="${fY + 402}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="700">&minus;</text>
+
+      <!-- Micro-USB Port at BOTTOM Center (Exact Photo Position!) -->
+      <rect x="${fX + 52}" y="${fY + fH - 16}" width="56" height="22" rx="3" fill="var(--chart-3)" fill-opacity="0.28" stroke="var(--chart-3)" stroke-width="2"/>
+      <text x="${fX + fW/2}" y="${fY + fH - 1}" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">Micro-USB</text>
+      <text x="${fX + fW/2}" y="${fY + fH + 22}" text-anchor="middle" fill="var(--chart-3)" font-size="12" font-weight="700">5V CHARGE (200mA) + FLASH</text>
+
+      ${fPinsSvg}
+    </g>
+
+    <!-- 2. LiPo Battery plugged into JST-PH (Bottom-Left) -->
+    <g>
+      <rect x="14" y="405" width="126" height="74" rx="10" fill="var(--chart-3)" fill-opacity="0.14" stroke="var(--chart-3)" stroke-width="2"/>
+      <text x="77" y="428" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">3.7V LiPo</text>
+      <text x="77" y="445" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">350 mAh (#2750)</text>
+      <text x="77" y="463" text-anchor="middle" class="mono" fill="var(--chart-3)" font-size="11.5">Red=+  Blk=&minus;</text>
+      <line x1="140" y1="427" x2="${fX - 4}" y2="427" stroke="#ef4444" stroke-width="2.6"/>
+      <line x1="140" y1="447" x2="${fX - 4}" y2="447" stroke="#71717a" stroke-width="2.6"/>
+    </g>
+
+    <!-- 3. Hard Power Cutoff SPDT Slide Switch on En -> Gnd -->
+    <g>
+      <rect x="14" y="292" width="126" height="80" rx="10" fill="var(--chart-4)" fill-opacity="0.14" stroke="var(--chart-4)" stroke-width="2"/>
+      <text x="77" y="313" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">SPDT Switch</text>
+      <text x="77" y="329" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5">Adafruit #805</text>
+      <text x="77" y="346" text-anchor="middle" class="mono" fill="var(--chart-4)" font-size="11">ON: Open</text>
+      <text x="77" y="361" text-anchor="middle" class="mono" fill="var(--chart-4)" font-size="11">OFF: En&rarr;Gnd</text>
+      <!-- En wire -->
+      <path d="M 140 326 L 170 326 L 170 ${enY} L ${fLeftX} ${enY}" fill="none" stroke="var(--chart-4)" stroke-width="2.4"/>
+      <circle cx="${fLeftX}" cy="${enY}" r="4" fill="var(--chart-4)"/>
+      <!-- Switch GND wire (routes cleanly under Feather to Gnd) -->
+      <path d="M 140 356 L 158 356 L 158 394 L 180 394" fill="none" stroke="#71717a" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="155" y="388" text-anchor="end" fill="var(--muted-foreground)" font-size="10.5">to Gnd</text>
+    </g>
+
+    <!-- Optional Remote 5V Charge Pad on USB pin -->
+    <g>
+      <path d="M 140 264 L 178 264 L 178 ${usbY} L ${fLeftX} ${usbY}" fill="none" stroke="var(--chart-3)" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <circle cx="${fLeftX}" cy="${usbY}" r="3.5" fill="var(--chart-3)"/>
+      <text x="134" y="262" text-anchor="end" fill="var(--chart-3)" font-size="11.5" font-weight="600">Opt. 5V Chg Pad</text>
+      <text x="134" y="276" text-anchor="end" fill="var(--muted-foreground)" font-size="11">(USB + Gnd)</text>
+    </g>
+
+    <!-- 4. SparkFun 9DoF SEN-19895 v10 (Red PCB, Front-Side Up, Exact Photo Layout) -->
+    <g>
+      <rect x="${iX}" y="${iY}" width="${iW}" height="${iH}" rx="12" fill="rgba(239, 68, 68, 0.10)" stroke="var(--chart-5)" stroke-width="2.2"/>
+      <!-- Top & Bottom Qwiic Connectors (Unplugged!) -->
+      <rect x="${iX + 68}" y="${iY - 4}" width="58" height="22" rx="3" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="${iX + iW/2}" y="${iY + 11}" text-anchor="middle" fill="var(--muted-foreground)" font-size="10.5" font-weight="600">Qwiic (+X)</text>
+      <rect x="${iX + 68}" y="${iY + iH - 18}" width="58" height="22" rx="3" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+      <text x="${iX + iW/2}" y="${iY + iH - 3}" text-anchor="middle" fill="var(--muted-foreground)" font-size="10.5">Qwiic</text>
+
+      <!-- Board Title -->
+      <text x="${iX + iW/2}" y="${iY - 14}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">SparkFun 9DoF SEN-19895 v10 (FRONT)</text>
+
+      <!-- Two Sensor ICs in exact center positions from Photo 3 -->
+      <rect x="${iX + 66}" y="${iY + 108}" width="32" height="32" rx="3" fill="var(--background)" stroke="var(--chart-5)" stroke-width="1.4"/>
+      <text x="${iX + 82}" y="${iY + 128}" text-anchor="middle" class="mono" fill="var(--foreground)" font-size="9.5" font-weight="700">ISM</text>
+
+      <rect x="${iX + 105}" y="${iY + 108}" width="32" height="32" rx="3" fill="var(--background)" stroke="var(--chart-2)" stroke-width="1.4"/>
+      <text x="${iX + 121}" y="${iY + 128}" text-anchor="middle" class="mono" fill="var(--foreground)" font-size="9.5" font-weight="700">5983</text>
+
+      <text x="${iX + iW/2}" y="${iY + 162}" text-anchor="middle" fill="var(--muted-foreground)" font-size="11">Leave SDX, SCX, INT2</text>
+      <text x="${iX + iW/2}" y="${iY + 176}" text-anchor="middle" fill="var(--muted-foreground)" font-size="11">unconnected</text>
+
+      ${iPinsSvg}
+    </g>
+
+    <!-- Routed Colored Wires -->
+    ${wiresSvg}
+    ${dotsSvg}
+  `;
+
+  // Populate Pin Table
+  document.getElementById('pinTableBody').innerHTML = conns.map(w => `
+    <tr>
+      <td class="py-1.5 px-3 font-semibold">${w.f} <span class="font-sans text-[var(--muted-foreground)] font-normal">(${w.fSide})</span></td>
+      <td class="py-1.5 px-3 font-semibold">${w.i}${w.iBack !== w.i ? ' / ' + w.iBack : ''}</td>
+      <td class="py-1.5 px-3 font-sans">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${w.c}"></span>${w.cName}
+        </span>
+      </td>
+      <td class="py-1.5 px-3 font-sans text-[var(--muted-foreground)]">${w.fn}</td>
+    </tr>
+  `).join('') + `
+    <tr>
+      <td class="py-1.5 px-3 font-semibold">En + Gnd <span class="font-sans text-[var(--muted-foreground)] font-normal">(L / R)</span></td>
+      <td class="py-1.5 px-3 font-sans text-[var(--muted-foreground)]">SPDT Switch #805</td>
+      <td class="py-1.5 px-3 font-sans">White / Blk</td>
+      <td class="py-1.5 px-3 font-sans text-[var(--muted-foreground)]">Hard battery cutoff (short En to Gnd = OFF)</td>
+    </tr>
+  `;
+}
+
+function renderJumperMap() {
+  const isSpi = busMode === 'spi';
+  document.getElementById('jumperModeBadge').textContent = isSpi ? 'SPI Mode: 2 Required Cuts' : 'I2C Mode: 0 Cuts Required';
+
+  // Visual replica of Photo 2 (Back of SparkFun 9DoF SEN-19895 v10)
+  const cutCol = '#ef4444';
+  const keepCol = '#10b981';
+  const optCol = '#f59e0b';
+
+  document.getElementById('jumperSvg').innerHTML = `
+    <!-- Red PCB Back Outline matching Photo 2 -->
+    <rect x="28" y="16" width="324" height="296" rx="10" fill="rgba(239, 68, 68, 0.11)" stroke="var(--chart-5)" stroke-width="2.2"/>
+    <text x="190" y="42" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="700">sparkfun 9DoF (BACK VIEW — Photo 2)</text>
+
+    <!-- Pin labels on back (Left: INT1..SCX, Right: GND..POCI) -->
+    <g class="mono" font-size="11" fill="var(--muted-foreground)">
+      <text x="42" y="76">INT1</text>
+      <text x="42" y="108">INT2</text>
+      <text x="42" y="140">MINT</text>
+      <text x="42" y="172">MCS</text>
+      <text x="42" y="204">SDX</text>
+      <text x="42" y="236">SCX</text>
+      <text x="338" y="76" text-anchor="end">GND</text>
+      <text x="338" y="108" text-anchor="end">3V3</text>
+      <text x="338" y="140" text-anchor="end">PICO</text>
+      <text x="338" y="172" text-anchor="end">SCL</text>
+      <text x="338" y="204" text-anchor="end">ACS</text>
+      <text x="338" y="236" text-anchor="end">POCI</text>
+    </g>
+
+    <!-- 1. I2C 3-pad Jumper (center-right near PICO/SCL) -->
+    <g>
+      <rect x="234" y="128" width="28" height="46" rx="4" fill="var(--card)" stroke="${isSpi ? cutCol : keepCol}" stroke-width="2"/>
+      <rect x="240" y="133" width="16" height="8" rx="1" fill="#9ca3af"/>
+      <rect x="240" y="147" width="16" height="8" rx="1" fill="#9ca3af"/>
+      <rect x="240" y="161" width="16" height="8" rx="1" fill="#9ca3af"/>
+      ${isSpi
+        ? `<line x1="236" y1="144" x2="260" y2="144" stroke="${cutCol}" stroke-width="2.5"/>
+           <line x1="236" y1="158" x2="260" y2="158" stroke="${cutCol}" stroke-width="2.5"/>`
+        : `<line x1="248" y1="141" x2="248" y2="161" stroke="${keepCol}" stroke-width="3"/>`}
+      <text x="228" y="146" text-anchor="end" fill="${isSpi ? cutCol : keepCol}" font-size="11.5" font-weight="700">I2C</text>
+      <text x="228" y="160" text-anchor="end" fill="${isSpi ? cutCol : keepCol}" font-size="11">${isSpi ? 'CUT BOTH' : 'KEEP'}</text>
+    </g>
+
+    <!-- 2. ACC (0x6B / 0x6A) 3-pad Jumper (bottom-right near ACS/POCI) -->
+    <g>
+      <rect x="224" y="236" width="52" height="28" rx="4" fill="var(--card)" stroke="${isSpi ? cutCol : keepCol}" stroke-width="2"/>
+      <rect x="230" y="242" width="10" height="16" rx="1" fill="#9ca3af"/>
+      <rect x="245" y="242" width="10" height="16" rx="1" fill="#9ca3af"/>
+      <rect x="260" y="242" width="10" height="16" rx="1" fill="#9ca3af"/>
+      ${isSpi
+        ? `<line x1="242" y1="238" x2="242" y2="262" stroke="${cutCol}" stroke-width="2.5"/>`
+        : `<line x1="240" y1="250" x2="245" y2="250" stroke="${keepCol}" stroke-width="3"/>`}
+      <text x="250" y="230" text-anchor="middle" fill="${isSpi ? cutCol : keepCol}" font-size="11.5" font-weight="700">ACC (${isSpi ? 'CUT 0x6B!' : 'KEEP 0x6B'})</text>
+      <text x="235" y="278" text-anchor="middle" class="mono" fill="var(--muted-foreground)" font-size="10.5">0x6B</text>
+      <text x="268" y="278" text-anchor="middle" class="mono" fill="var(--muted-foreground)" font-size="10.5">0x6A</text>
+    </g>
+
+    <!-- 3 & 4. SDX and SCX 2-pad Jumpers (left near SDX/SCX pads) -->
+    <g>
+      <rect x="76" y="191" width="26" height="18" rx="3" fill="var(--card)" stroke="${keepCol}" stroke-width="1.8"/>
+      <line x1="82" y1="200" x2="96" y2="200" stroke="${keepCol}" stroke-width="3"/>
+      <rect x="76" y="223" width="26" height="18" rx="3" fill="var(--card)" stroke="${keepCol}" stroke-width="1.8"/>
+      <line x1="82" y1="232" x2="96" y2="232" stroke="${keepCol}" stroke-width="3"/>
+      <text x="108" y="218" fill="${keepCol}" font-size="11" font-weight="700">DO NOT CUT</text>
+    </g>
+
+    <!-- 5. LED 2-pad Jumper (bottom-left) -->
+    <g>
+      <rect x="88" y="272" width="26" height="22" rx="3" fill="var(--card)" stroke="${optCol}" stroke-width="1.8"/>
+      <line x1="101" y1="276" x2="101" y2="290" stroke="${optCol}" stroke-width="2.5" stroke-dasharray="2 2"/>
+      <text x="120" y="287" fill="${optCol}" font-size="11.5" font-weight="700">LED (Optional Cut)</text>
+    </g>
+
+    <!-- Axis Diagram in Center (matches Photo 2!) -->
+    <g>
+      <line x1="152" y1="138" x2="152" y2="96" stroke="var(--chart-1)" stroke-width="2"/>
+      <polygon points="152,90 148,98 156,98" fill="var(--chart-1)"/>
+      <text x="160" y="102" fill="var(--chart-1)" font-size="11.5" font-weight="700">+X (Nose)</text>
+      <line x1="152" y1="138" x2="188" y2="138" stroke="var(--chart-2)" stroke-width="2"/>
+      <text x="174" y="152" fill="var(--chart-2)" font-size="11" font-weight="700">+Y</text>
+      <text x="152" y="170" text-anchor="middle" fill="var(--muted-foreground)" font-size="10.5">ACC-Z &otimes; / MAG-Z &odot;</text>
+    </g>
+
+    <text x="190" y="330" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5">Red = Cut trace &bull; Green = Leave intact &bull; Amber = Optional</text>
+  `;
+
+  // Populate Detailed Jumper Explanation
+  document.getElementById('jumperDetails').innerHTML = `
+    <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+      <div class="flex items-center justify-between gap-2">
+        <strong class="mono">1. ACC (0x6B / 0x6A)</strong>
+        <span class="px-2 py-0.5 rounded font-semibold ${isSpi ? 'bg-red-500/15 text-red-500' : 'bg-emerald-500/15 text-emerald-500'}">${isSpi ? 'MUST CUT 0x6B TRACE' : 'LEAVE INTACT'}</span>
+      </div>
+      <p class="m-0 mt-1 text-[var(--muted-foreground)]">
+        On your board, the left bridge (<code class="mono">0x6B</code>) is factory-closed, tying the ISM330DHCX's <code class="mono">SDO/POCI</code> pin straight to 3.3V to set I&sup2;C address <code class="mono">0x6B</code>. ${isSpi ? '<strong class="text-[var(--foreground)]">For 4-wire SPI, you MUST cut that 0x6B trace</strong> so <code class="mono">POCI</code> (MISO) can drive data back to the Feather.' : 'Leave it closed for I&sup2;C so the ISM330DHCX responds at address 0x6B.'}
+      </p>
+    </div>
+
+    <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+      <div class="flex items-center justify-between gap-2">
+        <strong class="mono">2. I2C (3-pad pull-up jumper)</strong>
+        <span class="px-2 py-0.5 rounded font-semibold ${isSpi ? 'bg-red-500/15 text-red-500' : 'bg-emerald-500/15 text-emerald-500'}">${isSpi ? 'CUT BOTH TRACES' : 'LEAVE INTACT'}</span>
+      </div>
+      <p class="m-0 mt-1 text-[var(--muted-foreground)]">
+        Connects the two onboard 2.2 k&Omega; I&sup2;C pull-up resistors to <code class="mono">PICO/SDA</code> and <code class="mono">SCL</code>. ${isSpi ? 'Cut both tiny copper traces between the 3 pads so the pull-ups don\'t load down your high-speed SPI lines.' : 'Keep both traces intact — I&sup2;C requires these pull-up resistors to work.'}
+      </p>
+    </div>
+
+    <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+      <div class="flex items-center justify-between gap-2">
+        <strong class="mono">3 &amp; 4. SDX and SCX (left edge)</strong>
+        <span class="px-2 py-0.5 rounded font-semibold bg-emerald-500/15 text-emerald-500">DO NOT CUT (Both Modes)</span>
+      </div>
+      <p class="m-0 mt-1 text-[var(--muted-foreground)]">
+        These tie off the ISM330DHCX's unused auxiliary sensor-hub pins as required by ST's datasheet. Leave both factory bridges closed and leave the <code class="mono">SDX</code> / <code class="mono">SCX</code> holes unsoldered.
+      </p>
+    </div>
+
+    <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+      <div class="flex items-center justify-between gap-2">
+        <strong class="mono">5. LED (bottom-left)</strong>
+        <span class="px-2 py-0.5 rounded font-semibold bg-amber-500/15 text-amber-500">OPTIONAL CUT (Power Saver)</span>
+      </div>
+      <p class="m-0 mt-1 text-[var(--muted-foreground)]">
+        Disables the red <code class="mono">PWR</code> LED on the front to save ~1.5–2 mA of battery draw. Keep it closed during bench testing so you have a visual power check, then cut it before sealing inside the ball.
+      </p>
+    </div>
+  `;
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+document.querySelectorAll('.bus-btn').forEach(btn => btn.addEventListener('click', () => setBus(btn.dataset.bus)));
+
+setTab('wiring');
+setBus('spi');
+</script>
+</body>
+</html>

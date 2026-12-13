@@ -1,0 +1,19 @@
+{
+  "appId": "com.spirallab.football9dof",
+  "appName": "SpiralLab Football",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#eef3f0",
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "BluetoothLe": {
+      "displayStrings": {
+        "scanning": "Scanning for Football-9DOF...",
+        "cancel": "Cancel",
+        "availableDevices": "Available Football Sensors",
+        "noDeviceFound": "No Football-9DOF found — tap ball to wake"
+      }
+    }
+  }
+}

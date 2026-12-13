@@ -1,0 +1,19 @@
+{
+  "name": "spirallab-football-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SpiralLab 9-DOF Football Telemetry — Android Capacitor App sharing app/ui",
+  "scripts": {
+    "sync-ui": "powershell -NoProfile -Command \"if (Test-Path www) { Remove-Item www -Recurse -Force }; Copy-Item ..\\app\\ui www -Recurse\"",
+    "cap-sync": "npm run sync-ui && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor-community/bluetooth-le": "^7.1.0",
+    "@capacitor/android": "^7.1.0",
+    "@capacitor/core": "^7.1.0",
+    "@capacitor/ios": "^7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.1.0"
+  }
+}

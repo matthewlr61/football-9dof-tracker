@@ -1,0 +1,69 @@
+{
+  "id": "20261212_212543_throw_003",
+  "created_at": "2026-12-12T21:25:43",
+  "throw_id": 3,
+  "qspi_slot": 2,
+  "checksum_hex": "0xA3C9476E",
+  "batt_mv": 4154,
+  "notes": "",
+  "has_raw_csv": true,
+  "release": {
+    "speed_mph": 72.0,
+    "speed_fps": 105.6,
+    "launch_angle_deg": 20.7,
+    "heading_deg": -60.0,
+    "spin_rpm": -0.0,
+    "handedness": "LH",
+    "alpha_i_deg": -18.0,
+    "beta_i_deg": 0.0,
+    "pitch_deg": -20.7,
+    "roll_deg": 46.0,
+    "q_dps": 169.1,
+    "r_dps": -219.1,
+    "peak_accel_g": 1.58,
+    "release_height_ft": 6.0
+  },
+  "summary": {
+    "label": "Throw #3 (Slot 2)",
+    "source": "ble_bench_capture",
+    "distance_yds": 49.1,
+    "distance_ft": 147.4,
+    "apex_ft": 21.8,
+    "drift_ft": -3.63,
+    "drift_dir": "L",
+    "hang_time_s": 3.441,
+    "spin_rpm": -0.0,
+    "sw_ratio": 1.67,
+    "max_wobble_deg": 89.8,
+    "spiral_efficiency_pct": 0.0,
+    "manual_yardage": null,
+    "sample_count": 1433
+  },
+  "calibration": {
+    "gyro_bias_dps": [
+      0.2753,
+      -0.371,
+      -0.1493
+    ],
+    "mag_offset_G": [
+      0.08544,
+      0.04795,
+      -0.11498
+    ],
+    "mag_scale": [
+      1.4,
+      1.00234,
+      0.7
+    ],
+    "earth_field_G": 0.4663,
+    "gyro_calibrated": true,
+    "mag_calibrated": true,
+    "gyro_rms_dps": 0.1392,
+    "mag_fit_rms_G": 0.0852,
+    "axis_signs": [
+      1,
+      1,
+      1
+    ]
+  }
+}

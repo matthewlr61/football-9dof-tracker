@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SpiralLab Football</string>
+    <string name="title_activity_main">SpiralLab Football</string>
+    <string name="package_name">com.spirallab.football9dof</string>
+    <string name="custom_url_scheme">com.spirallab.football9dof</string>
+</resources>
